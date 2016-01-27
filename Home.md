@@ -7,14 +7,13 @@ ArtFlux is perhaps the simplest solution to the following design constraints:
 
 # Example
 
-models/post.coffee
+To use Art.Flux, all you need to create your first model and add a subscription to a component.
 ```coffeescript
 # create a model
 class Post extends ParseDbModel
   @register()
 ```
 
-components/my_component.coffee
 ```coffeescript
 # extend FluxComponent and add subscription
 createComponentFactory class MyComponent extends FluxComponent
@@ -22,14 +21,15 @@ createComponentFactory class MyComponent extends FluxComponent
 ```
 
 # Complete Example
+
 ```coffeescript
+# models/post.coffee
 {ParseDbModel} = require 'art-flux-parse'
 module.exports = class Post extends ParseDbModel
 ```
 
-Change the ‘extends’ class and add one line to add a subscription to your component:
-
 ```coffeescript
+# components/my_component.coffee
 {createComponentFactory} = require 'art-react'
 {FluxComponent} = require 'art-flux'
 module.exports = createComponentFactory class MyComponent extends FluxComponent
