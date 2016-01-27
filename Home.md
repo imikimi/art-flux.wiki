@@ -16,7 +16,7 @@ class Post extends ParseDbModel
 ```
 
 ```coffeescript
-# Change the ‘extends’ class and add one line to add a subscription to your component:
+# extend FluxComponent and add subscription
 createComponentFactory class MyComponent extends FluxComponent
   @subscriptions ”post”
 ```
