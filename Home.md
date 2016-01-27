@@ -9,13 +9,13 @@ ArtFlux is perhaps the simplest solution to the following design constraints:
 
 Create a model:
 
-```
+```coffeescript
 class Post extends ParseDbModel
 ```
 
 Change the ‘extends’ class and add one line to add a subscription to your component:
 
-```
+```coffeescript
 createComponentFactory class MyComponent extends FluxComponent
   @subscriptions ”post”
 ```
