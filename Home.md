@@ -2,8 +2,10 @@
 
 ArtFlux is perhaps a simple, elegant solution to the following design constraints:
 
-- components can subscribe to remote data
-- components are notified about the progress of the initial request if the data isn’t immediately available
+- Components can subscribe to remote data. Subscribing Component states are updated:
+  - if the status of the initial request changes
+  - as the initial request makes progress
+  - whenever the data changes
 - if the data is available immediately upon component instantiation, the component’s first render will reflect that data
 - using ArtFlux is elegant and streamlined
 
