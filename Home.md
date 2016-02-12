@@ -11,11 +11,18 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 
 ## How It Works
 
-To use Art.Flux you register one or more FluxModels. Then you create FluxComponents that subscribe to the data provided by those models. 
+There are three main parts to Art.Flux: FluxModels, FluxComponents and the FluxStore:
+
+![](/Imikimi-LLC/art-flux/wiki/images/art-flux-nodes.png)
+
+Using Art.Flux consists of registering one or more FluxModels and creating FluxComponents that subscribe to data in provided by those models. 
 
 Behind the scenes, the FluxStore, a singleton class, manages all component subscriptions and provides epoch state updates. Epoch state updates queue all state changes in Flux turing a time unit, usually one animation frame, and  applies them atomically to the FluxStore's internal state. Immediately after the internal state update, FluxStore notifies all subscribers of changes.
 
-![](/Imikimi-LLC/art-flux/wiki/images/art-flux-nodes.png)
+New subscriptions to data not currently in the FluxStore indirectly cause loads to be invoked on the appropriate models. FluxModels are responsible for updating the FluxStore on the progress of those loads and the final result. FluxModels can later update the FluxStore if that data is updated locally or remotely.
+
+When all subscribers to a particular piece of data go away, the FluxStore releases the data. In this way the FluxStore only keeps in memory what is actually being used by active FluxComponents.
+
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-lines.png)
 
 # Example
