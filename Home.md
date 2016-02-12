@@ -19,19 +19,6 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 # Example
 
 To use Art.Flux, all you need to create your first model and add a subscription to a component.
-```coffeescript
-# create a model
-class Post extends ParseDbModel
-  @register()
-```
-
-```coffeescript
-# extend FluxComponent and add subscription
-createComponentFactory class MyComponent extends FluxComponent
-  @subscriptions ”post”
-```
-
-# Complete Example
 
 ```coffeescript
 # models/post.coffee
