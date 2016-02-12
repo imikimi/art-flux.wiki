@@ -18,7 +18,7 @@ My second problem with the basic Facebook Flux design is its unnecessary use of 
 Below is a complete Art.Flux example with a custom model and a component capable of subscribing to data from that model.
 
 ```coffeescript
-# post.coffee
+# models/post.coffee
 {FluxModel} = require 'art-flux'
 
 class Post extends FluxModel
@@ -30,7 +30,7 @@ class Post extends FluxModel
 ```
 
 ```coffeescript
-# my_component.coffee
+# components/my_component.coffee
 {TextElement} = require 'art-react'
 {createFluxComponentFactory} = require 'art-flux'
 
