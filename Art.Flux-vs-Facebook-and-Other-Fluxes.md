@@ -10,3 +10,30 @@ Here is a small excerpt from Facebook Flux's description page:
 The basic Flux idea appealed to me, but the "there are no two-way bindings" statement bothered me as soon as I read it. The diagram above is a directed graph. Two-way-binding is just a fancy way of saying a loop in a directed graph consisting of two nodes and two edges. From a theoretical perspective, though, a small loop is no different than a big loop, and that entire diagram is one big loop. In a very real, provable way, if the success of Flux depended on there being no two-way-bindings, it would have immediately failed. There must be something else going on that makes Flux effective at controlling complexity.
 
 To be explicit, this no-two-way-binding concept is what everyone seems to think is the key to Flux. They are wrong.
+
+# Facebook Flux "Actions" and "Dispatchers
+
+My second problem with the basic Facebook Flux design is its unnecessary use of actions and dispatchers. This is essentially an event system. There are times where event-systems make sense, but here they add considerable unnecessary complexity.
+
+```coffeescript
+
+# post.coffee
+class Post extends FluxModel
+  @register()
+
+  constructor: ->
+    @_map = {}
+
+  loadData: (key) -> 
+    Promise.resolve @_map[key]
+
+  set: (key, value) ->
+    @_map[key] = value
+    @updateFluxStore key, value
+
+# my_component.coffee
+module.exports = createComponentFactory class MyComponent extends FluxComponent
+  @subscriptions post: (props) -> props.postId
+  # since this is a common pattern, there is a short-hand version:
+  # @subscriptions 'post' 
+```
