@@ -11,8 +11,8 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 - data is addressed by model and key
 - model and subscription definitions are simple and lean
 
-![](/art-flux/wiki/images/art-flux-nodes.png)
-![](/art-flux/wiki/images/art-flux-lines.png)
+![](/Imikimi-LLC/art-flux/wiki/images/art-flux-nodes.png)
+![](/Imikimi-LLC/art-flux/wiki/images/art-flux-lines.png)
 
 # Example
 
