@@ -1,13 +1,15 @@
-# ArtFlux
+# Art.Flux
 
-ArtFlux is perhaps a simple, elegant solution to the following design constraints:
+Art.Flux is a simple, elegant solution to the following design constraints:
 
-- Components can subscribe to remote data. Subscribing Component states are updated:
+- Components can subscribe to remote or shareddata
+- Subscribing Components' states are automatically updated:
   - if the status of the initial request changes
   - as the initial request makes progress
   - whenever the data changes
 - if the data is available immediately upon component instantiation, the component’s first render will reflect that data
-- using ArtFlux is elegant and streamlined
+- data is addressed by model and key
+- model and subscription definitions are simple and lean
 
 # Example
 
