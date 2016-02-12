@@ -23,9 +23,9 @@ New subscriptions to data not currently in the FluxStore indirectly cause loads 
 
 When all subscribers to a particular piece of data go away, the FluxStore releases the data. In this way the FluxStore only keeps in memory what is actually being used by active FluxComponents.
 
-The second diagram below shows the typical method invocations that cause data to flow around the Flux loop:
-
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-lines.png)
+
+The diagram above shows typical method invocations that cause data to flow around the Flux loop.
 
 # Example
 
