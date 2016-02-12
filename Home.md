@@ -40,14 +40,18 @@ createComponentFactory class MyComponent extends FluxComponent
 ```coffeescript
 # models/post.coffee
 {ParseDbModel} = require 'art-flux-parse'
+
 module.exports = class Post extends ParseDbModel
   @register()
 ```
 
 ```coffeescript
 # components/my_component.coffee
-{createComponentFactory} = require 'art-react'
-{FluxComponent} = require 'art-flux'
-module.exports = createComponentFactory class MyComponent extends FluxComponent
+{TextElement} = require 'art-react'
+{createFluxComponentFactory} = require 'art-flux'
+
+module.exports = createFluxComponentFactory
   @subscriptions ”post”
+
+  render: -> TextElement text: @props.post.body
 ```
