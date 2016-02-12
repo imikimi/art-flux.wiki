@@ -27,7 +27,9 @@ class Post extends FluxModel
   constructor:      -> @_map = {}
   loadData: (key)   -> Promise.resolve @_map[key]
   set: (key, value) -> @updateFluxStore key, @_map[key] = value
+```
 
+```coffeescript
 # my_component.coffee
 {TextElement} = require 'art-react'
 {createFluxComponentFactory} = require 'art-flux'
