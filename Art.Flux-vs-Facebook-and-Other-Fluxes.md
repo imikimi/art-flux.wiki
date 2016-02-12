@@ -27,8 +27,11 @@ class Post extends FluxModel
   set: (key, value) -> @updateFluxStore key, @_map[key] = value
 
 # my_component.coffee
+{TextElement} = require 'art-react'
 {createFluxComponentFactory} = require 'art-flux'
 
 module.exports = createFluxComponentFactory
   @subscriptions "post"
+
+  render: -> TextElement text: @state.post.body
 ```
