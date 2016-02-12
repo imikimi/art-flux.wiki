@@ -11,7 +11,7 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 
 ## How It Works
 
-
+To use Art.Flux you will need to register one or more FluxModels. Then you can create FluxComponents that subscribe to data provided by those models. 
 
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-nodes.png)
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-lines.png)
