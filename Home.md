@@ -9,6 +9,8 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 - data is addressed by model and key
 - model and subscription definitions are simple and lean
 
+If you are familiar with the Flux design pattern, see: [[Art.Flux-vs-Other-Fluxes]]
+
 ## How It Works
 
 There are three main parts to Art.Flux: FluxModels, FluxComponents and the FluxStore:
