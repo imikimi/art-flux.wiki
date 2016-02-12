@@ -1,5 +1,3 @@
-# Art.Flux
-
 Art.Flux is a simple, elegant solution to the following design constraints:
 
 - Components can subscribe to remote or shareddata
