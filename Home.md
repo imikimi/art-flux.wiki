@@ -25,7 +25,13 @@ To use Art.Flux, all you need to create your first model and add a subscription 
 {ApplicationState} = require 'art-flux'
 
 module.exports = class NavState extends ApplicationState
-  @stateFields currentTab: null
+  @stateFields currentTab: "home"
+
+  nextTab: ->
+    @currentTab = switch @currentTab
+      when "home" then "search"
+      else "home"
+
   @register()
 ```
 
@@ -37,5 +43,10 @@ module.exports = class NavState extends ApplicationState
 module.exports = createFluxComponentFactory
   @subscriptions ”navState.currentTab”
 
-  render: -> TextElement text: @state.currentTab
+  nextTab: -> @models.navState.nextTab()
+
+  render: -> 
+    TextElement 
+      text: @state.currentTab
+      on: pointerClick: @nextTab
 ```
