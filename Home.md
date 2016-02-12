@@ -25,7 +25,7 @@ When all subscribers to a particular piece of data go away, the FluxStore releas
 
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-lines.png)
 
-The diagram above shows typical method invocations that cause data to flow around the Flux loop.
+The diagram above shows typical method invocations that cause data to flow around the Flux loop. Only the `myModel.myMutator` needs to be invoked in your application code. FluxComponent state is automatically updated, and standard FluxModels take care of updating the FluxStore for you. 
 
 # Example
 
