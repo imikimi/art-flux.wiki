@@ -1,5 +1,3 @@
-# Art.Flux
-
 Art.Flux is a simple, elegant solution to the following design constraints:
 
 - Components can subscribe to remote or shareddata
@@ -11,7 +9,7 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 - data is addressed by model and key
 - model and subscription definitions are simple and lean
 
-# How Art.Flux Works
+## How It Works
 
 
 
@@ -21,35 +19,34 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 # Example
 
 To use Art.Flux, all you need to create your first model and add a subscription to a component.
-```coffeescript
-# create a model
-class Post extends ParseDbModel
-  @register()
-
-# alternative to calling @register
-{createWithPostCreate} = require 'art-foundation'
-createWithPostCreate class Post extends ParseDbModel
-```
 
 ```coffeescript
-# extend FluxComponent and add subscription
-createComponentFactory class MyComponent extends FluxComponent
-  @subscriptions ”post”
-```
+# models/nav_state.coffee
+{ApplicationState} = require 'art-flux'
 
-# Complete Example
+module.exports = class NavState extends ApplicationState
+  @stateFields currentTab: "home"
 
-```coffeescript
-# models/post.coffee
-{ParseDbModel} = require 'art-flux-parse'
-module.exports = class Post extends ParseDbModel
+  nextTab: ->
+    @currentTab = switch @currentTab
+      when "home" then "search"
+      else "home"
+
   @register()
 ```
 
 ```coffeescript
 # components/my_component.coffee
-{createComponentFactory} = require 'art-react'
-{FluxComponent} = require 'art-flux'
-module.exports = createComponentFactory class MyComponent extends FluxComponent
-  @subscriptions ”post”
+{TextElement} = require 'art-react'
+{createFluxComponentFactory} = require 'art-flux'
+
+module.exports = createFluxComponentFactory
+  @subscriptions ”navState.currentTab”
+
+  nextTab: -> @models.navState.nextTab()
+
+  render: -> 
+    TextElement 
+      text: @state.currentTab
+      on: pointerClick: @nextTab
 ```
