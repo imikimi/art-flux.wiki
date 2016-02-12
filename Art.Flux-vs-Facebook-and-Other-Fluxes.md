@@ -15,6 +15,8 @@ To be explicit, this no-two-way-binding concept is what everyone seems to think 
 
 My second problem with the basic Facebook Flux design is its unnecessary use of actions and dispatchers. This is essentially an event system. There are times where event-systems make sense, but here they add considerable unnecessary complexity.
 
+Below is a complete Art.Flux example with a custom model and a component capable of subscribing to data from that model.
+
 ```coffeescript
 # post.coffee
 {FluxModel} = require 'art-flux'
