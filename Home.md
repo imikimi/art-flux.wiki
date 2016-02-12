@@ -23,10 +23,6 @@ To use Art.Flux, all you need to create your first model and add a subscription 
 # create a model
 class Post extends ParseDbModel
   @register()
-
-# alternative to calling @register
-{createWithPostCreate} = require 'art-foundation'
-createWithPostCreate class Post extends ParseDbModel
 ```
 
 ```coffeescript
