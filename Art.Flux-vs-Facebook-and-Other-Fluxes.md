@@ -30,6 +30,8 @@ class Post extends FluxModel
 {FluxComponent} = require 'art-flux'
 {createComponentFactory} = require 'art-react
 
-module.exports = createComponentFactory class MyComponent extends FluxComponent
+module.exports = createComponentFactory 
+
+class MyComponent extends FluxComponent
   @subscriptions "post"
 ```
