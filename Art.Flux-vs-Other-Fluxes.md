@@ -37,5 +37,5 @@ class Post extends FluxModel
 module.exports = createFluxComponentFactory
   @subscriptions "post"
 
-  render: -> TextElement text: @state.post.body
+  render: -> TextElement text: @state.post?.body
 ```
