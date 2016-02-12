@@ -21,10 +21,11 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 To use Art.Flux, all you need to create your first model and add a subscription to a component.
 
 ```coffeescript
-# models/post.coffee
-{ParseDbModel} = require 'art-flux-parse'
+# models/nav_state.coffee
+{ApplicationState} = require 'art-flux'
 
-module.exports = class Post extends ParseDbModel
+module.exports = class NavState extends ApplicationState
+  @stateFields currentTab: null
   @register()
 ```
 
@@ -34,7 +35,7 @@ module.exports = class Post extends ParseDbModel
 {createFluxComponentFactory} = require 'art-flux'
 
 module.exports = createFluxComponentFactory
-  @subscriptions ”post”
+  @subscriptions ”navState.currentTab”
 
-  render: -> TextElement text: @props.post.body
+  render: -> TextElement text: @state.currentTab
 ```
