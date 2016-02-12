@@ -16,24 +16,20 @@ To be explicit, this no-two-way-binding concept is what everyone seems to think 
 My second problem with the basic Facebook Flux design is its unnecessary use of actions and dispatchers. This is essentially an event system. There are times where event-systems make sense, but here they add considerable unnecessary complexity.
 
 ```coffeescript
-
 # post.coffee
+{FluxModel} = require 'art-flux'
+
 class Post extends FluxModel
   @register()
 
-  constructor: ->
-    @_map = {}
-
-  loadData: (key) -> 
-    Promise.resolve @_map[key]
-
-  set: (key, value) ->
-    @_map[key] = value
-    @updateFluxStore key, value
+  constructor:      -> @_map = {}
+  loadData: (key)   -> Promise.resolve @_map[key]
+  set: (key, value) -> @updateFluxStore key, @_map[key] = value
 
 # my_component.coffee
+{FluxComponent} = require 'art-flux'
+{createComponentFactory} = require 'art-react
+
 module.exports = createComponentFactory class MyComponent extends FluxComponent
-  @subscriptions post: (props) -> props.postId
-  # since this is a common pattern, there is a short-hand version:
-  # @subscriptions 'post' 
+  @subscriptions "post"
 ```
