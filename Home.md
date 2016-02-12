@@ -9,7 +9,7 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 - data is addressed by model and key
 - model and subscription definitions are simple and lean
 
-# How Art.Flux Works
+## How Art.Flux Works
 
 
 
