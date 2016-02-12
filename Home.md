@@ -34,6 +34,7 @@ createComponentFactory class MyComponent extends FluxComponent
 # models/post.coffee
 {ParseDbModel} = require 'art-flux-parse'
 module.exports = class Post extends ParseDbModel
+  @register()
 ```
 
 ```coffeescript
