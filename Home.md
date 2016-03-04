@@ -6,7 +6,8 @@ Art.Flux is a simple, elegant solution to the following design constraints:
   - as the initial request makes progress
   - whenever the data changes
 - if the data is available immediately upon component instantiation, the component’s first render will reflect that data
-- data is addressed by model and key
+- data is addressed by model-name and key-string
+  - non-string keys are supported via custom `toFluxKey` methods
 - model and subscription definitions are simple and lean
 
 If you are familiar with the Flux design pattern, see: [[Art.Flux-vs-Other-Fluxes]]
