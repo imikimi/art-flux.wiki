@@ -32,7 +32,7 @@ The diagram above shows typical method invocations that cause data to flow aroun
 
 # Example
 
-To use Art.Flux, all you need to create your first model and add a subscription to a component.
+To use Art.Flux, create your a custom model and custom FluxComponent with a subscription to the model:
 
 ```coffeescript
 # models/nav_state.coffee
