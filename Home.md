@@ -17,7 +17,7 @@ There are three main parts to Art.Flux: FluxModels, FluxComponents and the FluxS
 
 ![](/Imikimi-LLC/art-flux/wiki/images/art-flux-nodes.png)
 
-Using Art.Flux consists of registering one or more FluxModels and creating FluxComponents that subscribe to data in provided by those models. 
+Using Art.Flux consists of registering one or more FluxModels and creating FluxComponents that subscribe to data provided by those models. 
 
 Behind the scenes, the FluxStore, a singleton class, manages all component subscriptions and provides epoch state updates. Epoch state updates queue all state changes in Flux turing a time unit, usually one animation frame, and  applies them atomically to the FluxStore's internal state. Immediately after the internal state update, FluxStore notifies all subscribers of changes.
 
