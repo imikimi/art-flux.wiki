@@ -1,6 +1,6 @@
 Art.Flux is a simple, elegant solution to the following design constraints:
 
-- Components can subscribe to remote or shareddata
+- Components can subscribe to remote or shared data
 - Subscribing Components' states are automatically updated:
   - if the status of the initial request changes
   - as the initial request makes progress
