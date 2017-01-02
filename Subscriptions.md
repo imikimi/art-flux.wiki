@@ -9,7 +9,7 @@ A subscription consists of 3 parts:
 There are three different ways to define the subscription. Each entry in subscriptionMap
 can take any of the three patterns:
 
-### Subscription Declarations
+### Subscription Declarations, Object Forms
 
 #### Fully Explicit
 
@@ -63,7 +63,9 @@ Example:
   user: ({userId}) -> userId
 ```
 
-#### FluxEntry-pattern 3: Implicit-key-from-props, implicit-model
+### Subscription Declarations, String Forms
+
+#### Model Form
 
 ```coffeescript
 @subscriptions "myField"
@@ -78,7 +80,7 @@ is equivelent to:
     key:    ({myField, myFieldId}) -> myField?.id || myFieldId
 ```
 
-##### Example:
+Example:
 
 ```coffeescript
 @subscriptions "post"
@@ -93,7 +95,7 @@ is short for:
     key:    ({post, postId}) -> post?.id || postId
 ```
 
-#### FluxEntry-pattern 4: Implicit-key-from-fieldName, implicit-model
+#### Model.Key form
 
 ```coffeescript
 @subscriptions "modelName.fieldName"
@@ -106,24 +108,6 @@ is equivelent to:
   fieldName:
     key: fieldName
     model: modelName
-```
-
-#### FluxEntry-pattern 5: Implicit-key-from-stateField, Explicit-model
-
-DEPRICATED: Use FluxEntry-pattern 4.
-
-@subscriptions
-  stateField:
-    model: "modelName"
-
-In this pattern, the key is the set to the same name as stateField. This is useful when
-subscribing to a known singleton value.
-
-For example, when using the ApplicationState model, you might to something like this:
-
-```coffeescript
-  @subscriptions
-    currentUser: model: "applicationState"
 ```
 
 #### Key functions
