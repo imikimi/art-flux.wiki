@@ -8,8 +8,6 @@ Declaring a subscription on a FluxComponent has a few important effects. For a g
 
 Example
 ```coffeescript
-{failure} = Neptune.Art.Foundation.CommunicationStatus
-
 class UserView extends FluxComponent
   @subscriptions "user"
 
