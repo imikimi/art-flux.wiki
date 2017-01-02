@@ -27,7 +27,7 @@ can take any of the three patterns:
   stateField: constantKey
 ```
 
-is equivelent to:
+is equivalent to:
 
 ```coffeescript
 @subscriptions
@@ -43,7 +43,7 @@ is equivelent to:
   stateField: (props) -> # return key
 ```
 
-is equivelent to:
+is equivalent to:
 
 ```coffeescript
 @subscriptions
@@ -71,7 +71,7 @@ Example:
 @subscriptions "myField"
 ```
 
-is equivelent to:
+is equivalent to:
 
 ```coffeescript
 @subscriptions
@@ -101,7 +101,7 @@ is short for:
 @subscriptions "modelName.fieldName"
 ```
 
-is equivelent to:
+is equivalent to:
 
 ```coffeescript
 @subscriptions
@@ -115,7 +115,7 @@ is equivelent to:
 If the key or model is a function, the function:
 
 * is executed without @ set
-* inputs: (props) - the compone
+* inputs: (props) - the component
 * outputs: key or modelName respectively
 
 ```coffeescript
@@ -130,7 +130,7 @@ OUT: key
 Key-functions are called initially during getInitialState to set up initial
 subscriptions.
 
-If the key-function returns null, all depenendent state fields will be set to
+If the key-function returns null, all dependent state fields will be set to
 null. No other action will be taken.
 
 Whenever @props changes (e.g. when componentWillReceiveProps is called), these
