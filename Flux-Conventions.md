@@ -11,5 +11,11 @@ If you follow these patterns, your subscription declarations are nice and concis
 
 ```coffeescript
 class UserView extends FluxComponent
-  @subscriptions "user"
+  @subscriptions "user post"
+
+# Equivalant to
+class UserView extends FluxComponent
+ @subscriptions
+   user: ({user, userId}) -> user?.id || userId
+   post: ({post, postId}) -> post?.id || postId
 ```
