@@ -6,8 +6,7 @@ A subscription consists of 3 parts:
 * model:        the subscribed-to model (from the ModelRegistry)
 * key:          key for the specific, subscribed-to data in the model
 
-There are three different ways to define the subscription. Each entry in subscriptionMap
-can take any of the three patterns:
+There are many different ways to define the subscription, shown below.
 
 ### Subscription Declarations, Object Forms
 
@@ -65,7 +64,7 @@ Example:
 
 ### Subscription Declarations, String Forms
 
-In addition to declaring subscriptions with object-notation, you can also use a simple string for common subscription-types.
+In addition to declaring subscriptions with object-notation, you can also use a simple string for common subscription-types. A subscription-string can contain one or more subscription declarations separated by spaces or commas.
 
 #### Model Form
 
