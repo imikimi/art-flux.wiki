@@ -69,6 +69,8 @@ In addition to declaring subscriptions with object-notation, you can also use a 
 
 #### Model Form
 
+This form is useful for subscribing to a single record from a table. This pattern works best if you follow the [[Flux Conventions]].
+
 ```coffeescript
 @subscriptions "myField"
 ```
@@ -95,6 +97,8 @@ Example:
 ```
 
 #### Model.Key form
+
+This form is useful for subscribing to a specific, known key. In particularly, this works well with ApplicationState models. 
 
 ```coffeescript
 @subscriptions "modelName.fieldName"
