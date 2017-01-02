@@ -12,6 +12,11 @@ Art.Flux is a simple, elegant solution to the following design constraints:
 
 If you are familiar with the Flux design pattern, see: [[Art.Flux-vs-Other-Fluxes]]
 
+## See
+
+* [[Subscriptions]]
+* [[Flux Conventions]]
+
 ## How It Works
 
 There are three main parts to Art.Flux: FluxModels, FluxComponents and the FluxStore:
