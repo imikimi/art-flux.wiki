@@ -14,7 +14,8 @@ If you are familiar with the Flux design pattern, see: [[Art.Flux-vs-Other-Fluxe
 
 ## See
 
-* [[Subscriptions]]
+* [[Subscription Declarations]]
+* [[FluxComponent Subscriptions]]
 * [[Flux Conventions]]
 
 ## How It Works
