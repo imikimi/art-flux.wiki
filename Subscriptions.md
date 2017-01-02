@@ -84,11 +84,8 @@ Example:
 
 ```coffeescript
 @subscriptions "post"
-```
 
-is short for:
-
-```coffeescript
+#is short for:
 @subscriptions
   post:
     model:  "post"
