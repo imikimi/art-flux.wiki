@@ -65,6 +65,8 @@ Example:
 
 ### Subscription Declarations, String Forms
 
+In addition to declaring subscriptions with object-notation, you can also use a simple string for common subscription-types.
+
 #### Model Form
 
 ```coffeescript
