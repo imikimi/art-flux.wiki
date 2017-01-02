@@ -13,6 +13,6 @@ class UserView extends FluxComponent
 
   render: ->
     TextElement
-      text: @user.name ? @state.userStatus
+      text: @user?.name || @state.userStatus
           
 ```
